@@ -1,0 +1,13 @@
+InterVariable.ttf is the unmodified Inter variable font distributed with
+DankMaterialShell v1.4.5, licensed under SIL OFL 1.1. See Inter-LICENSE.txt.
+
+SidebarSymbols.ttf is a renamed subset of Google Material Symbols Rounded
+from the same release. It includes 17 icons with an optical size of 24,
+weight 400, grade -25 and fill 0. See Material-LICENSE.txt.
+
+The font sources are in the quickshell/assets/fonts directory of
+https://github.com/duxlabs-dev/dux-shell/tree/v1.4.5
+
+LayoutHan.ttf is the Google Fonts subset of Noto Sans SC Medium (500)
+for U+82F1 and U+4FC4, licensed under SIL OFL 1.1. See NotoSansSC-LICENSE.txt.
+https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&text=%E8%8B%B1%E4%BF%84

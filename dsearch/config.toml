@@ -1,0 +1,18 @@
+# Keep launcher search local and light on large game projects.
+http_enabled = false
+worker_count = 2
+index_all_files = true
+text_extensions = []
+index_xattr_tags = false
+
+[[index_paths]]
+path = "~"
+max_depth = 6
+exclude_hidden = true
+extract_exif = false
+extract_xattr_tags = false
+merge_default_exclude_dirs = true
+exclude_dirs = [
+  "Library", "Temp", "Build", "Builds", "Logs", "UserSettings",
+  "Bee", "PackageCache", "Unity", "Android-signing-backup", "secrets"
+]

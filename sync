@@ -1,0 +1,43 @@
+#!/bin/bash
+
+cp ~/.bashrc .
+cp ~/Pictures/Wallpapers/bg-niri-night.png .
+
+rm -rf ./nvim
+cp -r ~/.config/nvim/ .
+
+rm -rf ./ghostty
+cp -r ~/.config/ghostty/ .
+
+rm -rf ./niri
+cp -r ~/.config/niri/ .
+
+rm -rf ./dms
+cp -r ~/.config/dms/ .
+
+rm -rf ./dux
+cp -r ~/.config/dux/ .
+
+rm -rf ./dsearch
+cp -r ~/.config/dsearch/ .
+
+rm -rf ./dfiles
+cp -r ~/.config/dfiles/ .
+
+rm -rf ./dankcal
+cp -r ~/.config/dankcal/ .
+
+rm -rf ./xdg-desktop-portal
+cp -r ~/.config/xdg-desktop-portal/ .
+
+
+rm -rf ./pi
+mkdir -p ./pi/agent
+cp ~/.pi/agent/AGENTS.md ./pi/agent/
+cp ~/.pi/agent/mcp.json ./pi/agent/
+cp ~/.pi/agent/settings.json ./pi/agent/
+
+rm -rf ./codex
+mkdir -p ./codex/
+cp ~/.codex/AGENTS.md ./codex/
+cp ~/.codex/config.toml ./codex/

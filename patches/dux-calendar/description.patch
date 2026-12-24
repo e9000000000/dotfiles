@@ -1,0 +1,21 @@
+--- a/Modals/EventDetailsModal.qml
++++ b/Modals/EventDetailsModal.qml
+@@ -1,4 +1,5 @@
+ import QtQuick
+ import QtQuick.Controls
++import QtQuick.Controls.Material
+ import Quickshell
+ import qs.Common
+@@ -1403,4 +1404,12 @@
+                                 id: descArea
+
++                                // The surrounding field provides the inset. Material calculates
++                                // negative top padding when its own background is absent.
++                                topInset: 0
++                                topPadding: 0
++                                bottomPadding: 0
++                                leftPadding: Theme.spacingXS
++                                rightPadding: Theme.spacingXS
++                                Material.accent: Theme.primary
+                                 wrapMode: TextEdit.Wrap
+                                 background: null

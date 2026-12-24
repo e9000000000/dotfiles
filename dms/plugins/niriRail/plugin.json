@@ -1,0 +1,12 @@
+{
+    "id": "niriRail",
+    "name": "Niri sidebar",
+    "description": "Left panel with workspaces, clock, input layout, tray and system controls",
+    "type": "widget",
+    "version": "1.0.0",
+    "author": "Local",
+    "capabilities": ["dankbar-widget"],
+    "component": "./Rail.qml",
+    "icon": "dock_to_left",
+    "permissions": ["process"]
+}

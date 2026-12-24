@@ -1,0 +1,17 @@
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[projects."/"]
+trust_level = "trusted"
+
+[tui]
+screen_reader_detection_done = true
+resume_cwd = "session"
+
+[agents]
+max_concurrent_threads_per_session = 8
+
+[mcp_servers.unityMCP]
+command = "/usr/bin/uvx"
+args = [ "--prerelease", "explicit", "--from", "mcpforunityserver>=0.0.0a0", "mcp-for-unity", "--transport", "stdio" ]
+startup_timeout_sec = 60

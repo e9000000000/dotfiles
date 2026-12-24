@@ -1,0 +1,45 @@
+#!/bin/sh
+# Install the event editor fix for the official Arch dux-calendar-bin 2.2.1.
+set -eu
+umask 077
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+data=${XDG_DATA_HOME:-"$HOME/.local/share"}
+dest=$data/dcal-event-ui
+app=dev.duxlabs.calendar.desktop
+apps=$data/applications
+build=$(/usr/bin/dcal version)
+case "$build" in
+    "dcal 2.2.1 (commit 107088e85de78cb10ad1d902fa4e016329636ac0,"*) ;;
+    *) echo "This patch targets Dux Calendar 2.2.1. Leaving this build alone." >&2; exit 1 ;;
+esac
+src=${XDG_RUNTIME_DIR:?}/dankcal-shell/17fdcf1e8dce048f
+if [ ! -f "$src/shell.qml" ]; then
+    echo "Open the packaged Calendar once to unpack its interface, then rerun this installer." >&2
+    exit 1
+fi
+if [ -e "$apps/$app" ] && ! grep -Fqx 'X-Dcal-Description-Fix=true' "$apps/$app"; then
+    echo "An existing Calendar launcher override needs review." >&2
+    exit 1
+fi
+mkdir -p "$apps"
+temp=$(mktemp -d "$data/.dcal-install.XXXXXXXX")
+trap 'chmod -R u+w "$temp"; rm -rf -- "$temp"' EXIT
+cp -R "$src" "$temp/ui"
+chmod u+w "$temp/ui" "$temp/ui/Modals" "$temp/ui/Modals/EventDetailsModal.qml"
+cp /usr/share/licenses/dux-calendar-bin/LICENSE "$temp/ui/LICENSE"
+patch --batch --fuzz=0 -s -d "$temp/ui" -p1 < "$here/description.patch"
+printf '%s\n' "$build" > "$temp/ui/.build"
+install -m 755 "$here/dcal" "$temp/ui/dcal"
+desktop-file-install --dir="$temp" --remove-keywords=calendar --set-key=Exec --set-value="\"$dest/dcal\" open %U" \
+    --set-key=X-Dcal-Description-Fix --set-value=true "/usr/share/applications/$app"
+desktop-file-validate "$temp/$app"
+if [ -e "$dest" ]; then
+    diff -qr "$dest" "$temp/ui" >/dev/null || {
+        echo "Existing Calendar override differs. Leaving it unchanged." >&2
+        exit 1
+    }
+else
+    mv -T "$temp/ui" "$dest"
+fi
+install -m 644 "$temp/$app" "$apps/$app"
+update-desktop-database "$apps"

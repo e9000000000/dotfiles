@@ -1,0 +1,9 @@
+#!/bin/sh
+# Use Dux Calendar's supported UI override only with the build it came from.
+set -eu
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -f "$dir/shell.qml" ] && [ -f "$dir/.build" ] &&
+   [ "$(cat "$dir/.build")" = "$(/usr/bin/dcal version)" ]; then
+    export DANKCAL_SHELL_DIR="$dir"
+fi
+exec /usr/bin/dcal "$@"

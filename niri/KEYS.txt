@@ -1,0 +1,35 @@
+Niri  /  Keyboard shortcuts
+
+Super + Space       Open the app launcher
+Super + Enter       Open Ghostty
+Super + E           Open Dux Files
+Super + S           Open the control center
+Super + Ctrl + S    Change the bar and shell settings
+Super + V           Open clipboard history
+Alt + Shift         Switch between English and Russian
+
+Super + O           Show all workspaces
+Super + Left/Right  Focus the next column
+Super + Ctrl + ←/→  Move the current column
+Super + 1…9         Go to a workspace
+Super + Shift + 1…9 Move this column to a workspace
+Super + F           Maximize or restore the column
+Super + Shift + F   Toggle fullscreen
+Super + R           Cycle column widths
+Super + Ctrl + F    Toggle floating
+Alt + Tab           Switch windows
+Alt + F4            Close the focused window
+
+Print Screen        Select a screenshot area
+Super + L           Lock the screen
+Ctrl + Alt + Del    Open the power menu
+Super + Shift + /   Show more shortcuts
+Super + Shift + E   Ask to exit Niri
+
+Super is the Windows key.
+
+Left panel
+Click the language symbol to switch keyboard layouts.
+The two digits below it show RAM use in percent, capped at 99.
+Click the RAM reading to open the system tray.
+Right-click an app for its menu. Scroll over the speaker for volume.

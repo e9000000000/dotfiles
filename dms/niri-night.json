@@ -1,0 +1,23 @@
+{
+  "name": "Niri Night",
+  "id": "niri-night",
+  "dark": {
+    "primary": "#a4c9fe",
+    "primaryText": "#082343",
+    "primaryContainer": "#23466d",
+    "secondary": "#bfd7fa",
+    "surface": "#10121b",
+    "surfaceText": "#e1e3e7",
+    "surfaceVariant": "#42474e",
+    "surfaceVariantText": "#c2c7cf",
+    "surfaceTint": "#a4c9fe",
+    "background": "#10121b",
+    "backgroundText": "#e1e3e7",
+    "outline": "#8c9199",
+    "surfaceContainerLowest": "#0b0c14",
+    "surfaceContainerLow": "#181a23",
+    "surfaceContainer": "#1c1f22",
+    "surfaceContainerHigh": "#272832",
+    "surfaceContainerHighest": "#32333d"
+  }
+}

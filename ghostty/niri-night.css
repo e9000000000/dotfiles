@@ -1,0 +1,20 @@
+/* A single translucent surface for the titlebar, including inactive windows. */
+.window .top-bar,
+.window .top-bar:backdrop {
+    background: rgba(16, 18, 27, 0.79);
+    color: #e1e3e7;
+    opacity: 1;
+    box-shadow: none;
+}
+.window windowhandle, .window windowhandle:backdrop,
+.window headerbar, .window headerbar:backdrop,
+.window tabbar, .window tabbar:backdrop {
+    background: transparent;
+    color: #e1e3e7;
+    opacity: 1;
+    box-shadow: none;
+}
+.window tabbar tab:checked {
+    background: rgba(164, 201, 254, 0.18);
+    color: #a4c9fe;
+}
