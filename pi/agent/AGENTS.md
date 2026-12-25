@@ -1,3 +1,6 @@
+# interaction with user
+- i can't click links. please. write them as raw text
+
 # Sensitive information
 - Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information in .secrets file. add this file to gitignore.
 - Read private values locally when needed. Never commit them or include them in logs, reports, screenshots or chat. Use file paths or placeholders in shared material.

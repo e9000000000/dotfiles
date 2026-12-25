@@ -31,11 +31,16 @@ rm -rf ./xdg-desktop-portal
 cp -r ~/.config/xdg-desktop-portal/ .
 
 
+rm -rf ./nono
+mkdir -p ./nono/
+cp -r ~/.config/nono/profiles ./nono/
+
 rm -rf ./pi
 mkdir -p ./pi/agent
 cp ~/.pi/agent/AGENTS.md ./pi/agent/
 cp ~/.pi/agent/mcp.json ./pi/agent/
 cp ~/.pi/agent/settings.json ./pi/agent/
+cp -r ~/.pi/agent/extensions ./pi/agent/
 
 rm -rf ./codex
 mkdir -p ./codex/

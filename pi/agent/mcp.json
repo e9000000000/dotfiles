@@ -1,4 +1,24 @@
 {
   "mcpServers": {
+    "rea": {
+      "type": "stdio",
+      "command": "/usr/bin/node",
+      "args": [
+        "/home/e/.local/bin/rea",
+        "mcp"
+      ]
+    },
+    "unity": {
+      "command": "/home/e/.local/bin/mcp-for-unity",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "UNITY_MCP_STATUS_DIR": "/tmp/unity-mcp-status",
+        "UNITY_MCP_DISABLE_TELEMETRY": "1"
+      },
+      "description": "Unity Editor control via MCP for Unity"
+    }
   }
 }
