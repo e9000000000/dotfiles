@@ -1,5 +1,7 @@
-# interaction with user
-- i can't click links. please. write them as raw text
+# interaction with users and system
+- i can't click links. send them the way i can copy them. plain text is the best option.
+- if you need tools, that are not installed - ask user to install it. do not install yourself
+- if you can't connect to the phone (when you need to) - ask user to plug phone in, and run adb server outside the sandbox
 
 # Sensitive information
 - Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information in .secrets file. add this file to gitignore.

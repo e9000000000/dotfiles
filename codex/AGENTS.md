@@ -1,10 +1,15 @@
+# interaction with users and system
+- i can't click links. send them the way i can copy them. plain text is the best option.
+- if you need tools, that are not installed - ask user to install it. do not install yourself
+- if you can't connect to the phone (when you need to) - ask user to plug phone in, and run adb server outside the sandbox
+
 # Sensitive information
-- Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information under ~/secrets/ outside repositories. Use mode 700 for private directories and 600 for files.
+- Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information in .secrets file. add this file to gitignore.
 - Read private values locally when needed. Never commit them or include them in logs, reports, screenshots or chat. Use file paths or placeholders in shared material.
-- Game publishing hosts, the VK company name and the RuStore PIN live in ~/secrets/game-publish/. Android signing backups live in ~/secrets/Android-signing-backup/.
+
 
 # phone testing
-- for testing use simple emulators like unity emulator or in browser dev tools emulator. for more complex things - ask user to connect real phone.
+- for testing use simple emulators like unity emulator or in browser dev tools emulator. for more complex things - give user a step by step instruction how to test app on a phone. what buttons to press, and what should be expected.
 
 
 # files
@@ -39,23 +44,13 @@
 - use gpu powered rendering
 
 
-# orca browser
-- prefered way to test/use web stuff, when you are doing it by hand.
-- make sure there is no sound playing from the browser.
-
-
 # computer cpu/gpu/ram usage
 - if possible - don't use much computer resources. using it for compilation, for example, is fine. but for example for rendering it is better to use gpu, instead of loading 100% cpu. you shood extrapolate those examples to other things.
 
 
 # publishing and deploy
 - never publish a game by yourself (don't send to moderation)
-- if game site requires a url to uploaded game - ask me to provide deploy script and not forget to change the_game to game title (if there is no deploy script)
-
-
-# game server
-- you have no right to change anything on the server, except uploading and reuploading game, by using deploy script
-- you can add behavior to server, if you absolutly need it, and there is no other way. not change existing.
+- if game site requires a url to uploaded game - ask me to deploy game. prepare out.zip file for it.
 
 
 # randomnes, colors, ui, and how to not do slop
@@ -86,14 +81,6 @@ Portable instructions for agents working on a Unity project.
 - first of all, the game is mine, and i own all the rights to publish this game and all the assets
 - never guess about something, you have binary files, you have assets, use it to get information.
 - if there were used some libraries like DOTween - go install it.
-
-
-# cocos game engine
-- project should be added to cocos dashboard, and launched from here
-- there should be only one instance of cocos at a time, normaly launched from dashboard
-- make a cocod-bridge to interact with cocos, and be able to do whatever you need to do in the engine
-- try to keep work in the background as much as possible, don't bring windows to the front.
-- when making stuff - don't make everything through code. make things editable in engine.
 
 
 # game draft / publishing game

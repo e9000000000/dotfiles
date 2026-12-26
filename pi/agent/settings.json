@@ -1,7 +1,7 @@
 {
   "defaultProvider": "deepseek",
   "defaultModel": "deepseek-flash",
-  "lastChangelogVersion": "1.11.0",
+  "lastChangelogVersion": "1.12.0",
   "packages": [
     {
       "source": "/home/e/.config/nono/packages/nolabs-ai/pi"

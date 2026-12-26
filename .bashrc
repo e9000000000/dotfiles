@@ -5,7 +5,8 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-alias nono-pi='nono run --profile nolabs-ai/pi --read /tmp -- pi'
+alias nono-pi='nono run --profile pi --read /tmp -- pi'
+alias nono-codex='nono run --profile codex --read /tmp -- codex --no-daemon'
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '

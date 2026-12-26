@@ -1,12 +1,41 @@
+# >>> nono:nolabs-ai-codex >>>
+developer_instructions = """
+Only output that explicitly names nono as the denying sandbox is conclusive by itself. `sandbox-exec: sandbox_apply: Operation not permitted`, `landlock`, and `sandbox denied` signal sandbox enforcement but do not identify its provenance; generic `Operation not permitted`, `Permission denied`, `EACCES`, and `EPERM` are also ambiguous. When a concrete path is known, run `nono why --self --path <path> --op <needed-op>`; a successful result with status `DENIED` confirms the nono boundary, even when the reason is `path_not_granted` and no policy source is reported. If no path is available or `nono why` does not successfully report `DENIED`, report: `Nono sandbox unconfirmed; this permission failure needs a non-sandbox diagnosis.`
+
+For a confirmed nono denial, do not suggest System Settings, Full Disk Access, chmod, chown, sudo, or bypassing Codex permissions. Explain that nono must be restarted with the needed capability.
+
+Only after confirming a nono denial, offer exactly these options:
+A) One-off: exit and restart with `nono run --allow <absolute-blocked-path> -- codex`.
+B) Persistent: draft a JSON profile under `~/.config/nono/profile-drafts/`, tell the user to run `nono profile promote <name>`, then restart with `nono run --profile <name> -- codex`.
+
+If the user chooses B:
+- Do not run shell/file checks to discover the active profile; those checks may themselves be blocked by the current sandbox.
+- Never infer the active profile from the install type. Use the profile name supplied in the user's launch context; if it is absent, ask which profile they started with before drafting.
+- Use a concrete draft name such as `codex-documents`.
+- Do not use `mkdir`, `printf`, `cat`, heredocs, shell redirection, or inline JSON to write the draft.
+- Run the pack helper instead:
+  `/home/e/.codex/bin/nono-draft-profile --name <draft-name> --extends <active-profile> --read <absolute-blocked-path>`
+- Use `--allow` instead of `--read` when read+write directory access is needed.
+- For a single file, use `--read-file` or `--allow-file` instead.
+- If Codex asks for approval to write under `~/.config/nono/profile-drafts/`, explain that this is Codex's local write approval for creating the draft file; it is not an OS sandbox capability grant.
+
+If the blocked path is unclear, ask for it. When a concrete path is available, run `nono why --self --path <path> --op <needed-op>`.
+"""
+# <<< nono:nolabs-ai-codex <<<
+
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 
 [projects."/"]
 trust_level = "trusted"
 
+[projects."/home/e/code/revenge-coast"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 resume_cwd = "session"
+recap_2026_seen = true
 
 [agents]
 max_concurrent_threads_per_session = 8
@@ -15,3 +44,13 @@ max_concurrent_threads_per_session = 8
 command = "/usr/bin/uvx"
 args = [ "--prerelease", "explicit", "--from", "mcpforunityserver>=0.0.0a0", "mcp-for-unity", "--transport", "stdio" ]
 startup_timeout_sec = 60
+
+
+# >>> nono:nolabs-ai-codex >>>
+[marketplaces.nolabs-ai]
+source_type = "local"
+source = "/home/e/.codex/plugins/marketplaces/nolabs-ai"
+
+[plugins."nono@nolabs-ai"]
+enabled = true
+# <<< nono:nolabs-ai-codex <<<
