@@ -18,3 +18,4 @@ case ":$PATH:" in
 esac
 
 export PATH="$HOME/.blood/bin:$PATH"
+export PATH="$HOME/dotfiles/bin:$PATH"
