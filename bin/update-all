@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( EUID == 0 )); then
+    echo "Run update-all as your normal user. yay will request sudo when needed." >&2
+    exit 1
+fi
+
+for tool in yay npm; do
+    if ! command -v "$tool" >/dev/null; then
+        echo "update-all: missing command: $tool" >&2
+        exit 1
+    fi
+done
+
+# yay includes pacman's full system upgrade and checks AUR packages.
+echo 'Updating system and AUR packages...'
+yay -Syu
+
+echo 'Updating Codex and Pi...'
+npm install --global --prefix "$HOME/.local" @openai/codex@latest @earendil-works/pi-coding-agent@latest
+
+echo 'Updates complete. Restart any running Codex and Pi sessions to use the new versions.'
