@@ -28,7 +28,6 @@
 # git workflow
 - there is should be git repo with .gitignore
 - always commit changes. everything should be commited
-- always push changes to remote repo - if there is no remote repo - create a private one on gitlab
 - always make sure you are on a right branch, before starting the work
 - if you see changes, that made not by you - also commit them, or add to gitignore.
 

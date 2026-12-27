@@ -19,6 +19,10 @@
     ],
     "unix_socket_dir": [
       "/run/systemd/userdb"
+    ],
+    "read": [
+      "/home/e/.blood",
+      "/usr/include"
     ]
   }
 }
