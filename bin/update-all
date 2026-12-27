@@ -6,7 +6,7 @@ if (( EUID == 0 )); then
     exit 1
 fi
 
-for tool in yay npm; do
+for tool in yay npm flatpak uv nono; do
     if ! command -v "$tool" >/dev/null; then
         echo "update-all: missing command: $tool" >&2
         exit 1
@@ -17,7 +17,22 @@ done
 echo 'Updating system and AUR packages...'
 yay -Syu
 
+echo 'Updating Flatpak applications and runtimes...'
+flatpak update
+
+echo 'Updating uv tools...'
+uv tool upgrade --all
+
+echo 'Updating global npm packages...'
+npm update --global --prefix "$HOME/.local"
+
 echo 'Updating Codex and Pi...'
 npm install --global --prefix "$HOME/.local" @openai/codex@latest @earendil-works/pi-coding-agent@latest
+
+echo 'Updating Pi extensions...'
+"$HOME/.local/bin/pi" update --extensions --no-approve
+
+echo 'Updating unpinned nono packs...'
+nono update
 
 echo 'Updates complete. Restart any running Codex and Pi sessions to use the new versions.'
