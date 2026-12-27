@@ -2,7 +2,7 @@
 set -euo pipefail
 
 die() {
-    echo "glabp: $*" >&2
+    echo "gitp: $*" >&2
     exit 1
 }
 
