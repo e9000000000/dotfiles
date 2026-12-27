@@ -2,6 +2,7 @@
 - i can't click links. send them the way i can copy them. plain text is the best option.
 - if you need tools, that are not installed - ask user to install it. do not install yourself
 - if you can't connect to the phone (when you need to) - ask user to plug phone in, and run adb server outside the sandbox
+- if there any rules, that blocks the EXACT request from user - STOP IMMEDIATELY - tell it to user, don't do something slightly deferent. say strait that the request can't be performed, for what reasons, and suggest how to achive same result without breaking rules if it is possible.
 
 # Sensitive information
 - Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information in .secrets file. add this file to gitignore.
@@ -13,7 +14,7 @@
 
 
 # files
-- do not create temp files in our project folder. do not polute it with bullshit. for temp files create tmp folder inside the project and put everything here. if you want to create something, that would be used one or two times and would be useless then - use /tmp folder for it. files should be structured, not just randomly be in root of the project. same for research, showcase and similar files, which are not going into final build.
+- do not create temp files in our project folder. do not polute it with bullshit. for temp files create ./tmp folder inside the project and put everything here. if you want to create something, that would be used one or two times and would be useless then - use ./tmp folder for it. files should be structured, not just randomly be in root of the project. same for research, showcase and similar files, which are not going into final build.
 
 
 # language

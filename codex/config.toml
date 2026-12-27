@@ -35,6 +35,9 @@ trust_level = "trusted"
 [projects."/home/e/dotfiles"]
 trust_level = "trusted"
 
+[projects."/home/e/code/blood-test"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 resume_cwd = "session"
@@ -57,3 +60,12 @@ source = "/home/e/.codex/plugins/marketplaces/nolabs-ai"
 [plugins."nono@nolabs-ai"]
 enabled = true
 # <<< nono:nolabs-ai-codex <<<
+
+[mcp_servers.rea]
+command = "/usr/bin/node"
+args = ["/home/e/.local/bin/rea", "mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 450
+
+[mcp_servers.rea.env]
+HOPPER_LAUNCHER_PATH = "/opt/hopper/bin/Hopper"

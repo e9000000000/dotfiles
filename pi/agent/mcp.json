@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "rea": {
+    "rea": {"env":{"HOPPER_LAUNCHER_PATH":"/opt/hopper/bin/Hopper"},
       "type": "stdio",
       "command": "/usr/bin/node",
       "args": [
