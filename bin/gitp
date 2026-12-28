@@ -6,7 +6,7 @@ die() {
     exit 1
 }
 
-root=$(git rev-parse --show-toplevel 2>/dev/null) || die "Run inside a Git working tree."
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
 cd "$root"
 branch=$(git symbolic-ref --quiet HEAD) || die "Check out a branch before pushing."
 branch=${branch#refs/heads/}
@@ -15,7 +15,15 @@ git rev-parse --verify --quiet HEAD >/dev/null || die "Make a commit before push
 remotes=$(git remote)
 if [[ -z $remotes ]]; then
     command -v glab >/dev/null || die "Install glab and authenticate with glab auth login."
-    glab repo create --private --remoteName origin --defaultBranch "$branch" -- "${root##*/}"
+    # Create only the remote project. glab repo create can prompt for a local directory.
+    field=.ssh_url_to_repo
+    if [[ $(glab config get git_protocol) == https ]]; then
+        field=.http_url_to_repo
+    fi
+    url=$(glab api --method POST projects --raw-field "name=${root##*/}" \
+        --raw-field visibility=private --jq "$field")
+    [[ -n $url && $url != null ]] || die "GitLab returned no clone URL."
+    git remote add origin "$url"
     remote=origin
 elif git remote get-url origin >/dev/null 2>&1; then
     remote=origin
