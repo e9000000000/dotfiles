@@ -25,6 +25,8 @@ If the blocked path is unclear, ask for it. When a concrete path is available, r
 
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "persistent"
 
 [projects."/"]
 trust_level = "trusted"
