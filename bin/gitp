@@ -6,7 +6,7 @@ die() {
     exit 1
 }
 
-root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
+root=$(git rev-parse --show-toplevel 2>/dev/null) || die "Run inside a Git working tree."
 cd "$root"
 branch=$(git symbolic-ref --quiet HEAD) || die "Check out a branch before pushing."
 branch=${branch#refs/heads/}
@@ -20,8 +20,18 @@ if [[ -z $remotes ]]; then
     if [[ $(glab config get git_protocol) == https ]]; then
         field=.http_url_to_repo
     fi
-    url=$(glab api --method POST projects --raw-field "name=${root##*/}" \
-        --raw-field visibility=private --jq "$field")
+    name=${root##*/}
+    owner=$(glab api user --jq .username)
+    [[ -n $owner && $owner != null ]] || die "Could not identify your GitLab account."
+    # A previous creation may have stopped before configuring origin.
+    if [[ $name =~ ^[a-zA-Z0-9._-]+$ ]] && url=$(glab api "projects/$owner%2F$name" \
+        --jq "if .visibility == \"private\" and .empty_repo == true and .archived == false then $field else \"blocked\" end" 2>/dev/null); then
+        [[ $url != blocked ]] || die "Existing GitLab project is not private, empty and active. Check it before adding a remote manually."
+        echo "Connecting to existing empty private GitLab project."
+    else
+        url=$(glab api --method POST projects --raw-field "name=$name" \
+            --raw-field visibility=private --jq "$field")
+    fi
     [[ -n $url && $url != null ]] || die "GitLab returned no clone URL."
     git remote add origin "$url"
     remote=origin
