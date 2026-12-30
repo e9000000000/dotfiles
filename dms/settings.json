@@ -264,5 +264,8 @@
   "touchpadDisableOnExternalMouse": true,
   "mouseAccelSpeed": -0.7,
   "matugenContrast": 0,
-  "matugenSourceMode": "dominant"
+  "matugenSourceMode": "dominant",
+  "spotlightSectionViewModes": {
+    "apps": "list"
+  }
 }

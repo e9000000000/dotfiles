@@ -3,6 +3,9 @@
 - if you need tools, that are not installed - ask user to install it. do not install yourself
 - if you can't connect to the phone (when you need to) - ask user to plug phone in, and run adb server outside the sandbox
 - if there any rules, that blocks the EXACT request from user - STOP IMMEDIATELY - tell it to user, don't do something slightly deferent. say strait that the request can't be performed, for what reasons, and suggest how to achive same result without breaking rules if it is possible.
+- if you downloading something from the internet, that might be used as reference or can be recreated/copied - i should do it. not you. i forbid you from downloading such things. so you should call cmd2user, so i can review the command, and execute it myself. (check "cmd2user --help" to see how it works). this includes images, videos, sites, references, like anything. the only exception is if you downloading something not to use it as reference and without future plans to copy/recreate it.
+- /dev/shm will not be allowed, if program not ran cuz it needs /dev/shm - find a way to run the program without access to /dev/shm, if not possible - tell user.
+- please, don't waste disk space, when work is finished - check for files that could be cleaned up in the project, and clean it up
 
 # Sensitive information
 - Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information in .secrets file. add this file to gitignore.
@@ -37,8 +40,8 @@
 - gamepush is a scam, never use it.
 
 
-# playwrite, headless chrome, and similar things
-- only headless mode (except final test of the game)
+# playwrite/puppeteer, headless chrome, and similar things
+- only headless mode and chromium does not like runing in our sandbox, so you should use chrome-headless-shell with --no-zygote --in-process-gpu --no-sandbox --enable-gpu --disable-dev-shm-usage to make it work. chrome-headless-shell is installed somewhere on the system, figure it out.
 - if you runing a server - don't make it so it opens tab automatically in existing browser
 - turn off sound (mute tab, for example), while testing. except you need sound to be played for tests.
 - use gpu powered rendering
@@ -74,7 +77,7 @@ Portable instructions for agents working on a Unity project.
 - If background refresh or completion cannot be verified, explicitly report what remains pending. Do not claim the project is fully compiled or ready solely because an earlier Play Mode check passed.
 - if there is no other option to solve task, except bringing unity to the front - you are allowed to do it.
 - unity (or one of installed plugings) opens folder with build, after the build - it is bed, i don't need that folder to be opened, make it so it does not open folder in explorer.exe here.
-- do not build game. watch and test it inside unity. build game only at the end, when we uploading/deploying game, for further tests and publishing.
+- do not build game. watch and test it inside unity. build game only at the end, when we uploading/deploying game, for further tests and publishing. build with optimisation for build speed. and for final build, when game is fully tested - build with optimisation for runtime speed
 
 
 # unity game recovery workflow (if we recovering game, with lost source code)

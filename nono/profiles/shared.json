@@ -20,10 +20,12 @@
     "unix_socket_dir": [
       "/run/systemd/userdb"
     ],
-    "read": [
+    "allow": [
       "/home/e/.blood",
       "/home/e/.cargo",
-      "/home/e/go",
+      "/home/e/go"
+    ],
+    "read": [
       "/usr/include",
       "/dev/dri"
     ],

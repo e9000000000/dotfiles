@@ -1,0 +1,15 @@
+{
+  "extends": [
+    "nolabs-ai/antigravity",
+    "shared"
+  ],
+  "meta": {
+    "name": "agy",
+    "description": "Antigravity Coding Agent profile with AF_UNIX mediation, mount isolation, and Wayland + systemd/userdb sockets"
+  },
+  "filesystem": {
+    "allow": [
+      "/home/e/.gemini"
+    ],
+  }
+}

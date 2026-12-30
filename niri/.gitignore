@@ -1,0 +1,5 @@
+.secrets
+/tmp/
+/KEYS.txt
+/dms/*
+!/dms/outputs.kdl

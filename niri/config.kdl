@@ -17,11 +17,6 @@ input {
     mouse { accel-profile "flat"; }
 }
 
-output "eDP-1" {
-    mode "1920x1080@144.020"
-    scale 1.25
-}
-
 cursor {
     xcursor-theme "breeze_cursors"
     xcursor-size 24
@@ -219,4 +214,5 @@ binds {
 include "dms/cursor.kdl"
 include "dms/binds.kdl"
 include "dms/input.kdl"
+// Keep display modes in DMS to avoid overriding the panel refresh rate.
 include "dms/outputs.kdl"
