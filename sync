@@ -45,4 +45,12 @@ cp -r ~/.pi/agent/extensions ./pi/agent/
 rm -rf ./codex
 mkdir -p ./codex/
 cp ~/.codex/AGENTS.md ./codex/
-cp ~/.codex/config.toml ./codex/
+
+# Keep project paths and trust decisions local to this machine.
+(
+    umask 077
+    awk '
+        /^[[:space:]]*\[/ { skip = /^[[:space:]]*\[projects[[:space:]]*[.\]]/ }
+        !skip
+    ' ~/.codex/config.toml > ./codex/config.toml
+)

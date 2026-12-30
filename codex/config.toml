@@ -2,9 +2,9 @@
 developer_instructions = """
 Only output that explicitly names nono as the denying sandbox is conclusive by itself. `sandbox-exec: sandbox_apply: Operation not permitted`, `landlock`, and `sandbox denied` signal sandbox enforcement but do not identify its provenance; generic `Operation not permitted`, `Permission denied`, `EACCES`, and `EPERM` are also ambiguous. When a concrete path is known, run `nono why --self --path <path> --op <needed-op>`; a successful result with status `DENIED` confirms the nono boundary, even when the reason is `path_not_granted` and no policy source is reported. If no path is available or `nono why` does not successfully report `DENIED`, report: `Nono sandbox unconfirmed; this permission failure needs a non-sandbox diagnosis.`
 
-For a confirmed nono denial, do not suggest System Settings, Full Disk Access, chmod, chown, sudo, or bypassing Codex permissions. Explain that nono must be restarted with the needed capability.
+For a confirmed nono denial, do not suggest System Settings, Full Disk Access, chmod, chown, sudo, or bypassing Codex permissions. Explain that nono must be restarted with the needed capability (if user asked, or if you absolulty can't continue work without the permissions).
 
-Only after confirming a nono denial, offer exactly these options:
+Only after confirming a nono denial, offer exactly these options, and only if user explicitly asked for it:
 A) One-off: exit and restart with `nono run --allow <absolute-blocked-path> -- codex`.
 B) Persistent: draft a JSON profile under `~/.config/nono/profile-drafts/`, tell the user to run `nono profile promote <name>`, then restart with `nono run --profile <name> -- codex`.
 
@@ -26,19 +26,7 @@ If the blocked path is unclear, ask for it. When a concrete path is available, r
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 model = "gpt-6.3-astra"
-model_reasoning_effort = "persistent"
-
-[projects."/"]
-trust_level = "trusted"
-
-[projects."/home/e/code/revenge-coast"]
-trust_level = "trusted"
-
-[projects."/home/e/dotfiles"]
-trust_level = "trusted"
-
-[projects."/home/e/code/blood-test"]
-trust_level = "trusted"
+model_reasoning_effort = "medium"
 
 [tui]
 screen_reader_detection_done = true
@@ -71,3 +59,7 @@ tool_timeout_sec = 450
 
 [mcp_servers.rea.env]
 HOPPER_LAUNCHER_PATH = "/opt/hopper/bin/Hopper"
+
+[mcp_servers.browsermcp]
+command = "npx"
+args = ["@browsermcp/mcp@latest"]
