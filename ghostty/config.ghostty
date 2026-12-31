@@ -21,7 +21,6 @@ palette = 13=#ff9fbb
 palette = 14=#d6e7ff
 palette = 15=#f8fbff
 background-opacity = 0.79
-window-decoration = none
 gtk-toolbar-style = flat
 window-padding-x = 6
 window-padding-y = 4
