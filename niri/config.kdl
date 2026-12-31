@@ -1,5 +1,6 @@
 // Niri on the laptop. The Dux shell starts via niri.service.wants/dms.service.
 hotkey-overlay { skip-at-startup; }
+prefer-no-csd
 
 input {
     keyboard {
