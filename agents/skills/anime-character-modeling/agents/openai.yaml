@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime Character Modeling"
+  short_description: "Build and shade anime characters in the recorded style"
+  default_prompt: "Use $anime-character-modeling to model my character in Blender in the style of my recorded streams and check it from multiple angles."

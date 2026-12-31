@@ -1,0 +1,5 @@
+newmtl Cutout
+Kd 1.0 1.0 1.0
+illum 1
+d 1.0
+map_d accessory-opacity.png

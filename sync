@@ -35,6 +35,9 @@ rm -rf ./nono
 mkdir -p ./nono/
 cp -r ~/.config/nono/profiles ./nono/
 
+rm -rf ./agents
+cp -r ~/.agents ./agents
+
 rm -rf ./pi
 mkdir -p ./pi/agent
 cp ~/.pi/agent/AGENTS.md ./pi/agent/
@@ -45,8 +48,6 @@ cp -r ~/.pi/agent/extensions ./pi/agent/
 rm -rf ./codex
 mkdir -p ./codex/
 cp ~/.codex/AGENTS.md ./codex/
-
-# Keep project paths and trust decisions local to this machine.
 (
     umask 077
     awk '

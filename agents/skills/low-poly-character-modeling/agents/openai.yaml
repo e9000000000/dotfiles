@@ -1,0 +1,4 @@
+interface:
+  display_name: "Low-Poly Character Modeling"
+  short_description: "Build low-poly characters for a real triangle budget"
+  default_prompt: "Use $low-poly-character-modeling to build an original low-poly character in Blender, check its silhouette and joints, and verify the triangle count."
