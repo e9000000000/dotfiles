@@ -1,0 +1,16 @@
+{
+  "mcp": {
+    "rea": {
+      "type": "local",
+      "command": [
+        "/usr/bin/node",
+        "/home/e/.local/bin/rea",
+        "mcp"
+      ],
+      "enabled": true,
+      "environment": {
+        "HOPPER_LAUNCHER_PATH": "/opt/hopper/bin/Hopper"
+      }
+    }
+  }
+}

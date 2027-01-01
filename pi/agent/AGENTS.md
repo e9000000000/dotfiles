@@ -11,6 +11,9 @@
 - Store secret keys, tokens, passwords, IP addresses, PINs, signing keys, private identity details and all other sensitive information in .secrets file. add this file to gitignore.
 - Read private values locally when needed. Never commit them or include them in logs, reports, screenshots or chat. Use file paths or placeholders in shared material.
 
+# game sounds (when asked to find sounds for the game)
+- please don't use sounds that everyone else uses, like from Kenney's asset pack or some other bullshit. go find sounds that really FITS the game. that you can prove is a good choise.
+- NEVER use sounds with CC0 license. use any licences, where we can download sound. if it requires something to do - tell me about it, don't do what licence sais to do without my request to do it. just tell what have to be done.
 
 # phone testing
 - for testing use simple emulators like unity emulator or in browser dev tools emulator. for more complex things - give user a step by step instruction how to test app on a phone. what buttons to press, and what should be expected.

@@ -7,6 +7,8 @@ Use the standalone `gametest` executable. `gametest help` describes the complete
 
 Run from the same writable working directory throughout a session. The default state is local to that directory at `./tmp/.gametest/`. Use the same explicit `GAMETEST_HOME` across commands for a shared backend, or different writable paths for agents running concurrently in one workspace.
 
+Help runs without extraction. Check `gametest runtime` for current cache size and active drivers. Use `gametest runtime use /path/to/private-cache` only with a trusted shared directory available to each workspace. The same `GAMETEST_RUNTIME_HOME` works across projects and keeps sessions separate. Preview idle builds with `gametest runtime cleanup --dry-run`. Cleanup preserves active caches. `--all` includes the current build.
+
 ## Play in scenarios
 
 1. Check for an existing session before replacing it. Start the export with `gametest start PATH --platform PLATFORM --scenario tmp/test.json --fresh`. Use a new filename or omit `--scenario` to generate one. Use a disposable user for a clean start. Inspect the returned `screen.file` PNG.
@@ -23,6 +25,14 @@ Run from the same writable working directory throughout a session. The default s
 - Use `{"assert":{"visual":{"reference":"test.images/menu.png","region":[120,80,160,100],"timeout":"3s"}}}` for canvas and WebGL, or `{"assert":{"visible":{"selector":"#win","text":"Level complete"}}}` for DOM controls. Substitute `wait` for `assert` for a synchronization point. Check `visual[]` for the step number, actual image, expected image, difference image and changed bounds. A visual timeout fails the scenario.
 - To compare builds, run `gametest baseline CASE --game OLD --out NEW_DIR` on a known-good export, review the screenshots, then `gametest compare CASE --game NEW --baseline NEW_DIR --report tmp/compare.json`. Read `regression` and `reports[].comparisons`. Report meaningful differences and identify any ignored areas. Preserve the baseline on failure. Keep the case, viewport and other launch settings consistent between builds.
 
+## Check player input, motion and timing
+
+- Add `{"assert":{"canvas":"#motion","emptyWithin":"2s"}}` immediately after an input on a transparent 2D layer. To rule out an animation that never started, set `requireDraw` or `requireMotion` in the assertion. For WebGL use a screen change and a known final visual outcome.
+- Use `{"assert":{"clickable":"#hint","coverage":95}}` and `{"assert":{"noOverlap":["#hint","#sound"]}}` to sample DOM controls, including platform overlays. An optional `area` selector identifies a separate visible control. Read `visual[].heatmap` for blocked and shared regions. Verify the effect of a real action separately.
+- For a timed first action, include the input and `{"assert":{"playableWithin":"2s","effect":"#level"}}` in one block. The effect must start false. Use a read-only `js:` condition for canvas games. Time starts at game navigation, including idle time. Use fresh `run` or `speedtests` for the verdict.
+- Run `gametest run CASE --audit --compact --report tmp/full.json` for undeclared hit-area and residual-pixel issues. Review inferred findings. In compact mode `screen` is a path. Inspect `failures` and the associated `video` and `timeline`. Use `--no-recording` to skip clips.
+- Preview `gametest run CASE --stress --devices all --runs 20 --dry-run --compact`. Remove `--dry-run` to execute. The run count is per device. Prefer selectors across different layouts. Reproduce with `replay ARTIFACT_DIRECTORY` when available, or rerun with the reported device, variant, seed and `--stress-at` step. Investigate discrepancies relative to a normal run. Report untested variants.
+
 ## Explore repeated outcomes
 
 Run `gametest explore GAME --platform PLATFORM --budget 60s --brief` for an initial map, or pass an existing scenario. Inspect `discovery[].map` for screens and observed requests. Use `explore init GAME --out tmp/game.guide.json` for a blank guide. Keep guides and outputs outside the game folder. Provide the appropriate catalog and any local backend fixture.
@@ -35,9 +45,15 @@ Use `explore GUIDE --deep --dry-run` to inspect the matrix and `explore GUIDE --
 
 Run `gametest speedtests GAME --platform PLATFORM --brief --report tmp/speed.json`. Use `--only load` or `--only gameplay` to isolate a result. The cold start budget is five seconds at a shared 20 Mbit/s. Check the milestone, bytes, minimum transfer time and largest requests. Supply `--ready-selector CSS` or a scenario's `speed.ready` for a known playable screen. VK and OK initialization can occur before game assets load.
 
+For response timing use `gametest speedtests CASE --only load --mbps 10 --latency 150ms --deadline 2s --first-input`. A `playableWithin` assertion also enables the input check. Compare `readyMs`, `firstInputMs`, `playableMs` and `responseMs`.
+
 Use a saved mobile scenario with `gametest speedtests CASE.json --from N --runs 3 --brief` to measure a repeatable level. The first N steps run before timing the rest. Include movement and an assertion for its effect. Check drawn FPS, p95 frame time, longest gap and how much active play was measured. An idle screen needs a new sample. The older-phone estimate defaults to 6× CPU slowdown and uses the host GPU. Compare `--cpu-rate 1` on the same host if helpful. Reserve physical device claims for real hardware tests.
 
 ## Platform checks
+
+On Yandex run `gametest defaultchecks PATH --platform yandex --lang en --browser-lang ru-RU --deep`. Inspect `sdk.loadingReady`, `sdk.readyOrder`, `sdk.readySurface` and `sdk.language`. Use `--ready-selector '#play'` with an enabled, visible control. Add `--input-effect '#level'` for a separate attempt to click it immediately at Game Ready.
+
+Inspect `sdk.languageSource` for labels that follow the browser across four SDK and browser language combinations. Verify actual translations with `--language-selector '#play' --language-text '{"ru":"Играть","en":"Play"}'`. Substitute the game's selectors and expected strings. Check `evidence.checked` for rendered text or an accessibility label. An SDK language read alone cannot establish that the text is correct. The offline references are sections 1.19.2 and 2.14.
 
 For an OK game using VK Bridge, pass `--platform ok --bridge vk`. Plain `--platform ok` selects FAPI. If the game requires signed launch parameters or server receipts, use its trusted local fixture with `--backend NAME`. A successful localhost launch can be a development fallback. Confirm the selected game platform, catalog and receipt delivery before reporting a pass. Never use production keys or callback URLs.
 

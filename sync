@@ -45,6 +45,13 @@ cp ~/.pi/agent/mcp.json ./pi/agent/
 cp ~/.pi/agent/settings.json ./pi/agent/
 cp -r ~/.pi/agent/extensions ./pi/agent/
 
+rm -rf ./opencode
+mkdir -p ./opencode
+cp ~/.config/opencode/AGENTS.md ./opencode/
+cp ~/.config/opencode/cli.json ./opencode/
+cp ~/.config/opencode/opencode.json ./opencode/
+cp -r ~/.config/opencode/themes ./opencode/
+
 rm -rf ./codex
 mkdir -p ./codex/
 cp ~/.codex/AGENTS.md ./codex/

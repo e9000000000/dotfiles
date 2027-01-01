@@ -10,6 +10,6 @@
   "filesystem": {
     "allow": [
       "/home/e/.gemini"
-    ],
+    ]
   }
 }
