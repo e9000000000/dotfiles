@@ -6,7 +6,24 @@ die() {
     exit 1
 }
 
-root=$(git rev-parse --show-toplevel 2>/dev/null) || die "Run inside a Git working tree."
+if ! root=$(git rev-parse --show-toplevel 2>/dev/null); then
+    script=$0
+    [[ $script == /* ]] || script=$PWD/$script
+    shopt -s dotglob nullglob
+    found=false
+    status=0
+    for dir in */; do
+        [[ -e $dir.git ]] || continue
+        git -C "$dir" rev-parse --show-toplevel >/dev/null 2>&1 || continue
+        found=true
+        echo "gitp: $dir"
+        # A separate Bash keeps errexit active even when we handle a failed push.
+        (cd -- "./$dir" && bash "$script") || status=1
+    done
+    "$found" || die "No Git working trees in immediate subdirectories."
+    exit "$status"
+fi
+
 cd "$root"
 branch=$(git symbolic-ref --quiet HEAD) || die "Check out a branch before pushing."
 branch=${branch#refs/heads/}
