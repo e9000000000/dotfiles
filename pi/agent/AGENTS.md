@@ -1,6 +1,6 @@
 # interaction with users and system
 - i can't click links. send them the way i can copy them. plain text is the best option.
-- if you need tools, that are not installed - ask user to install it. do not install yourself
+- if you need tools, that are not installed - ask user to install it. do not install yourself (it does not include libraries)
 - if you can't connect to the phone (when you need to) - ask user to plug phone in, and run adb server outside the sandbox
 - if there any rules, that blocks the EXACT request from user - STOP IMMEDIATELY - tell it to user, don't do something slightly deferent. say strait that the request can't be performed, for what reasons, and suggest how to achive same result without breaking rules if it is possible.
 - if you downloading something from the internet, that might be used as reference or can be recreated/copied - i should do it. not you. i forbid you from downloading such things. so you should call cmd2user, so i can review the command, and execute it myself. (check "cmd2user --help" to see how it works). this includes images, videos, sites, references, like anything. the only exception is if you downloading something not to use it as reference and without future plans to copy/recreate it.

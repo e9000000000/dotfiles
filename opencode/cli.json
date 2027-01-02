@@ -7,5 +7,8 @@
   "animations": true,
   "tabs": {
     "mode": "off"
+  },
+  "attention": {
+    "notifications": true
   }
 }
